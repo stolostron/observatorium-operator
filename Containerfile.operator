@@ -1,7 +1,7 @@
 # Copyright Contributors to the Open Cluster Management project
 # Licensed under the Apache License 2.0
 
-FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS builder
+FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.27-rhel9 AS builder
 
 WORKDIR /workspace
 # Copy the jsonnet source
@@ -10,7 +10,7 @@ COPY ./jsonnet/vendor/stolo-configuration/components/ components/
 
 # Build
 WORKDIR /workspace/operator/locutus
-RUN GO111MODULE="on" CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime GOFLAGS="" go build
+RUN GO111MODULE="on" GOFIPS140=v1.26.0 GOFLAGS="" go build
 
 # Remove test manifests containing TLS certificates/secrets from vendor directory
 RUN rm -rf /workspace/operator/jsonnet/vendor/github.com/observatorium/observatorium/configuration/tests \
