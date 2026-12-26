@@ -3223,6 +3223,7 @@ spec:
                           type: object
                         type: array
                       deleteDelay:
+                        default: "48h"
                         description: Time before a block marked for deletion is deleted
                           from bucket
                         type: string

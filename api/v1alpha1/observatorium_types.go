@@ -523,9 +523,9 @@ type CompactSpec struct {
 	// ServiceMonitor enables servicemonitor.
 	// +optional
 	ServiceMonitor bool `json:"serviceMonitor,omitempty"`
-	// Time before a block marked for deletion is deleted from bucket
-	// +optional
-	DeleteDelay string `json:"deleteDelay,omitempty"`
+	// Time before a block marked for deletion is deleted from bucket.
+	// +kubebuilder:default="48h"
+	DeleteDelay string `json:"deleteDelay"`
 	// Annotations is an unstructured key value map stored with a service account
 	ServiceAccountAnnotations map[string]string `json:"serviceAccountAnnotations,omitempty"`
 	// The container object, provides a way to override parameters of existing containers.
