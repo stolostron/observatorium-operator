@@ -3223,9 +3223,9 @@ spec:
                           type: object
                         type: array
                       deleteDelay:
-                        default: "48h"
+                        default: 48h
                         description: Time before a block marked for deletion is deleted
-                          from bucket
+                          from bucket.
                         type: string
                       enableDownsampling:
                         description: EnableDownsampling enables downsampling.
@@ -3522,6 +3522,7 @@ spec:
                         - spec
                         type: object
                     required:
+                    - deleteDelay
                     - retentionResolution1h
                     - retentionResolution5m
                     - retentionResolutionRaw
